@@ -1,0 +1,8 @@
+{
+  "name": "ArchVision AI",
+  "description": "2D Blueprint to 3D Architectural Studio powered by Computer Vision and Gemini AI",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

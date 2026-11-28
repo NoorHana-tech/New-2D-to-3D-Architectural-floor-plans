@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile synced from Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "updatedAt"]
+    },
+    "FloorPlanProject": {
+      "title": "FloorPlanProject",
+      "description": "Synchronized 2D blueprint and 3D architectural model owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "units": {
+          "type": "string",
+          "enum": ["m", "ft"]
+        },
+        "wallHeight": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["uploaded", "custom", "template"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "architect": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "rooms": {
+          "type": "array"
+        },
+        "customWalls": {
+          "type": "array"
+        },
+        "walls": {
+          "type": "array"
+        },
+        "openings": {
+          "type": "array"
+        },
+        "furniture": {
+          "type": "array"
+        },
+        "sourceMeta": {
+          "type": "object"
+        },
+        "updatedAtMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "units",
+        "wallHeight",
+        "category",
+        "rooms",
+        "customWalls",
+        "walls",
+        "openings",
+        "furniture",
+        "updatedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account metadata."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/FloorPlanProject" },
+      "description": "User-owned 2D/3D architectural floor plan projects."
+    }
+  }
+}
