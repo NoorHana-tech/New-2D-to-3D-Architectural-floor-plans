@@ -281,24 +281,35 @@ app.post('/api/chat-floorplan', async (req: Request, res: Response) => {
   }
 });
 
+ 
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
+
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
+
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(__dirname, 'dist');
-    app.use(express.static(distPath, { maxAge: '1d', index: false }));
-    app.get('*', (_req, res) => {
+
+    app.use(express.static(distPath, {
+      maxAge: '1d',
+      index: false,
+    }));
+
+    // Express 5 requires a valid wildcard route.
+    app.get(/.*/, (_req: Request, res: Response) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`ArchVision AI server listening on http://0.0.0.0:${PORT}`);
+    console.log(
+      `ArchVision AI server listening on http://0.0.0.0:${PORT}`
+    );
   });
 }
 
@@ -306,3 +317,4 @@ startServer().catch((err) => {
   console.error('Failed to start server:', err);
   process.exit(1);
 });
+
